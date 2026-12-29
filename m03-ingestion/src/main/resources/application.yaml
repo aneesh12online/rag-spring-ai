@@ -1,0 +1,18 @@
+spring:
+  config:
+    import: "classpath:minilm.properties,classpath:chat.properties"
+  datasource:
+    url: jdbc:postgresql://localhost:5433/harborline
+    username: harborline
+    password: harborline
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB

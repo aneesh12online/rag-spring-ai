@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    shm_size: 2gb # for building large HNSW indexes in parallel
+    environment:
+      POSTGRES_DB: harborline
+      POSTGRES_USER: harborline
+      POSTGRES_PASSWORD: harborline
+    ports:
+      - "5433:5432"
+
+  # only for Chapter 18 (m07-advanced)
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: none
+    ports:
+      - "7687:7687"
+      - "7474:7474"
+    profiles: ["graph"]

@@ -1,0 +1,3 @@
+spring:
+  config:
+    import: "classpath:minilm.properties,classpath:chat.properties"

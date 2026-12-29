@@ -1,0 +1,13 @@
+spring:
+  config:
+    import: "classpath:minilm.properties,classpath:chat.properties"
+  datasource:
+    url: jdbc:postgresql://localhost:5433/harborline
+    username: harborline
+    password: harborline
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+  neo4j:
+    uri: bolt://localhost:7687

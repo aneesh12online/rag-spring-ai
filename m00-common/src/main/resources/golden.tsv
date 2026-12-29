@@ -1,0 +1,41 @@
+id	kind	question	relevant	mustContain
+q01	paraphrase	I deleted a spreadsheet by accident last week, how do I get it back?	restore-files	timeline|Previous versions
+q02	paraphrase	What happens to my stuff if I stop paying and close my account?	cancel	60
+q03	paraphrase	My office burned down and all computers are gone. Can you send me the data by post?	restore-drive	149|drive
+q04	paraphrase	The upload takes forever, what can I change?	slow-backup	80|andwidth
+q05	paraphrase	Can the company read my documents?	encryption	rivate key
+q06	paraphrase	I bought a new laptop. Do I have to upload everything again?	move-device	Replace an existing device
+q07	paraphrase	How do my colleagues log in with their company account?	sso	SAML
+q08	paraphrase	I lost my phone and can't get the login code any more	two-factor	backup code
+q09	paraphrase	We are a school. Is there a cheaper price?	plans	30
+q10	paraphrase	An ex-employee wants us to erase everything we hold about them	gdpr	Erase
+q11	keyword	HL-4012	error-hl-4012	30 minutes|elease lock
+q12	keyword	What does HL-4021 mean?	error-hl-4021	certificate
+q13	keyword	agent reports HL-5103	error-hl-5103	storage
+q14	keyword	Harborline-Signature header	webhooks	HMAC
+q15	keyword	harborline trust add	linux-agent,error-hl-4021	certificate
+q16	keyword	pg_dump hook	databases	pg_dump
+q17	keyword	Retry-After	api-keys	429
+q18	keyword	journalctl	linux-agent	journalctl
+q19	fact	How many versions back can I go on the Business plan?	retention	180
+q20	fact	How large may a ZIP download be?	restore-files	20 GB
+q21	fact	What does an extra terabyte cost?	plans	5 euros
+q22	fact	How often does the agent run by default?	schedule	hour
+q23	fact	In which cities can I store my vault?	regions	Frankfurt
+q24	fact	How many requests per minute may an API key send?	api-keys	600
+q25	fact	When is planned maintenance?	status-page	Sunday
+q26	fact	Which role may start restores for all devices but not manage users?	roles	Operator
+q27	fact	How long do I have to ask for my money back?	refunds	14
+q28	fact	How many words does the recovery key have?	recovery-key	24
+q29	fact	How fast does support answer on the Business plan?	support-hours	4 hours
+q30	fact	Which kernel do Linux servers need for a bare-metal restore?	bare-metal	5
+q31	multi	Which plan do I need to order a restore drive, and what does that plan cost?	restore-drive,plans	12 euros
+q32	multi	I lost the recovery key of a vault in private key mode. Can support show it to me?	recovery-key,encryption	lost|cannot
+q33	multi	Our vault is full. What happens to backups and what does more storage cost?	error-hl-5103,plans	5 euros
+q34	multi	Can an administrator cancel the subscription?	roles,cancel	wner
+q35	multi	Does erasing a user work while a legal hold is active?	gdpr,retention	hold
+q36	none	Does Harborline offer a phone number for the sales team in Brazil?		
+q37	none	Can I back up my Google Workspace mailboxes?		
+q38	none	What is the share price of Harborline?		
+q39	none	How do I bake sourdough bread?		
+q40	none	Which antivirus program do you recommend?		

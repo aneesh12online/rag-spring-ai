@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harborline Help</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+    article { border-left: 3px solid #0a7d72; padding: .25rem 1rem; margin: 1rem 0; }
+    .question { border-color: #999; }
+    small { color: #555; }
+    form { display: flex; gap: .5rem; }
+    input { flex: 1; font: inherit; padding: .5rem; }
+    button { font: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Harborline Help</h1>
+  <main id="log" aria-live="polite"></main>
+  <form id="form">
+    <input id="text" aria-label="Your question" maxlength="500" required autofocus>
+    <button>Ask</button>
+  </form>
+  <script>
+    const conversation = crypto.randomUUID();
+    const log = document.getElementById('log');
+    // textContent, never innerHTML: the answer of a model is untrusted text
+    function add(text, className, sources = []) {
+      const article = document.createElement('article');
+      article.className = className;
+      article.append(Object.assign(document.createElement('p'), { textContent: text }));
+      for (const s of sources) {
+        article.append(Object.assign(document.createElement('small'), { textContent: `[${s.number}] ${s.title}  ` }));
+      }
+      log.append(article);
+      return article;
+    }
+    document.getElementById('form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const input = document.getElementById('text');
+      const text = input.value;
+      input.value = '';
+      add(text, 'question');
+      const waiting = add('…', 'answer');
+      const response = await fetch(`/conversations/${conversation}/messages`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text })
+      });
+      waiting.remove();
+      if (!response.ok) return add('Something went wrong. Please try again.', 'answer');
+      const answer = await response.json();
+      add(answer.text, 'answer', answer.sources);
+    });
+  </script>
+</body>
+</html>

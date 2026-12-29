@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.example.harborline</groupId>
+  <artifactId>rag-spring-ai</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>Retrieval-Augmented Generation with Spring AI - companion code</name>
+
+  <properties>
+    <java.version>21</java.version>
+    <spring-ai.version>2.1.1</spring-ai.version>
+    <minilm.version>1.25.1-beta35</minilm.version>
+  </properties>
+
+  <modules>
+    <module>m00-common</module>
+    <module>lab</module>
+    <module>m01-foundations</module>
+    <module>m02-first-rag</module>
+    <module>m03-ingestion</module>
+    <module>m04-vector-stores</module>
+    <module>m05-modular-rag</module>
+    <module>m06-hybrid-rerank</module>
+    <module>m07-advanced</module>
+    <module>m08-conversation</module>
+    <module>m09-evaluation</module>
+    <module>m10-production</module>
+    <module>m11-capstone</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-bom</artifactId>
+        <version>${spring-ai.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.example.harborline</groupId>
+        <artifactId>m00-common</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <!-- The embedding model needs the PyTorch native library, which DJL downloads from publish.djl.ai at first use.
+       Behind a firewall, take it from Maven Central instead:  ./mvnw test -Pnative-linux  -->
+  <profiles>
+    <profile>
+      <id>native-linux</id>
+      <dependencies>
+        <dependency>
+          <groupId>ai.djl.pytorch</groupId>
+          <artifactId>pytorch-native-cpu</artifactId>
+          <version>2.7.1</version>
+          <classifier>linux-x86_64</classifier>
+          <scope>runtime</scope>
+        </dependency>
+        <dependency>
+          <groupId>ai.djl.pytorch</groupId>
+          <artifactId>pytorch-jni</artifactId>
+          <version>2.7.1-0.36.0</version>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>native-windows</id>
+      <dependencies>
+        <dependency>
+          <groupId>ai.djl.pytorch</groupId>
+          <artifactId>pytorch-native-cpu</artifactId>
+          <version>2.7.1</version>
+          <classifier>win-x86_64</classifier>
+          <scope>runtime</scope>
+        </dependency>
+        <dependency>
+          <groupId>ai.djl.pytorch</groupId>
+          <artifactId>pytorch-jni</artifactId>
+          <version>2.7.1-0.36.0</version>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>native-mac</id>
+      <dependencies>
+        <dependency>
+          <groupId>ai.djl.pytorch</groupId>
+          <artifactId>pytorch-native-cpu</artifactId>
+          <version>2.7.1</version>
+          <classifier>osx-aarch64</classifier>
+          <scope>runtime</scope>
+        </dependency>
+        <dependency>
+          <groupId>ai.djl.pytorch</groupId>
+          <artifactId>pytorch-jni</artifactId>
+          <version>2.7.1-0.36.0</version>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

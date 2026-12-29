@@ -1,0 +1,25 @@
+spring:
+  config:
+    import: "classpath:minilm.properties,classpath:chat.properties"
+  datasource:
+    url: jdbc:postgresql://localhost:5433/harborline
+    username: harborline
+    password: harborline
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+  sql:
+    init:
+      mode: always
+  http:
+    clients: # for the reranker
+      connect-timeout: 2s
+      read-timeout: 30s
+rerank:
+  url: ${RERANK_URL:http://localhost:8082}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
